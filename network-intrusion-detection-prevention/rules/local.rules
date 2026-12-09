@@ -1,0 +1,11 @@
+# Local educational rules for the isolated IDS-LAB network.
+# Confirm HOME_NET and the local rule file path in /etc/suricata/suricata.yaml.
+
+# Alert on ICMP echo requests directed to the monitored network.
+alert icmp any any -> $HOME_NET any (msg:"IDS-LAB ICMP echo request observed"; itype:8; sid:1000001; rev:1;)
+
+# Alert on TCP SYN packets directed to the monitored network.
+alert tcp any any -> $HOME_NET any (msg:"IDS-LAB TCP SYN observed"; flags:S; sid:1000002; rev:1;)
+
+# Alert when one source sends repeated TCP SYN packets to the monitored network.
+alert tcp any any -> $HOME_NET any (msg:"IDS-LAB possible TCP scan - repeated SYN packets"; flags:S; threshold:type both, track by_src, count 8, seconds 10; sid:1000003; rev:1;)
